@@ -2,30 +2,40 @@
   {
     "id": 1,
     "producto": "Laptop",
+    "categoria": "Computadoras",
+    "fecha": "2026-12-01",
     "cantidad": 5,
     "precio": 15000
   },
   {
     "id": 2,
     "producto": "Mouse",
+    "categoria": "Accesorios",
+    "fecha": "2026-12-02",
     "cantidad": 10,
     "precio": 250
   },
   {
     "id": 3,
     "producto": "Teclado",
+    "categoria": "Accesorios",
+    "fecha": "2026-12-02",
     "cantidad": 8,
     "precio": 500
   },
   {
     "id": 4,
     "producto": "Monitor",
+    "categoria": "Pantallas",
+    "fecha": "2026-12-03",
     "cantidad": 4,
     "precio": 3500
   },
   {
     "id": 5,
     "producto": "Audífonos",
+    "categoria": "Accesorios",
+    "fecha": "2026-12-04",
     "cantidad": 6,
     "precio": 800
   }

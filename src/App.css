@@ -169,3 +169,235 @@ body {
     width: 100%;
   }
 }
+
+/* Estructura principal del dashboard */
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  min-height: 100vh;
+  background-color: #f1f5f9;
+}
+
+/* Barra lateral */
+.barra-lateral {
+  background-color: #0f172a;
+  color: white;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.barra-lateral h2 {
+  font-size: 22px;
+  text-align: center;
+  color: white;
+}
+
+/* Menú de navegación */
+.barra-lateral nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.barra-lateral nav a {
+  color: #e2e8f0;
+  text-decoration: none;
+  padding: 14px;
+  border-radius: 8px;
+  background-color: #1e293b;
+  transition: background-color 0.3s;
+}
+
+.barra-lateral nav a:hover {
+  background-color: #2563eb;
+  color: white;
+}
+
+/* Sección de filtros */
+.seccion-filtros {
+  border-top: 1px solid #475569;
+  padding-top: 20px;
+}
+
+.seccion-filtros h3 {
+  color: white;
+  font-size: 18px;
+}
+
+/* Área principal */
+.contenido-principal {
+  padding: 30px;
+  min-width: 0;
+}
+
+/* Encabezado */
+.contenido-principal header {
+  background-color: white;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  margin-bottom: 25px;
+}
+
+.contenido-principal header h1 {
+  color: #1e3a8a;
+  font-size: 28px;
+}
+
+.contenido-principal header p {
+  color: #64748b;
+}
+
+/* Distribución del contenido */
+.contenido-dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 25px;
+}
+
+/* Desplazamiento suave */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Diseño responsivo para tabletas */
+@media (max-width: 1024px) {
+
+  .dashboard-layout {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+
+  .contenido-principal {
+    padding: 20px;
+  }
+
+  .tarjetas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Diseño responsivo para celulares */
+@media (max-width: 768px) {
+
+  .dashboard-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .barra-lateral {
+    padding: 15px;
+    gap: 15px;
+  }
+
+  .barra-lateral nav {
+    flex-direction: column;
+  }
+
+  .contenido-principal {
+    padding: 15px;
+  }
+
+  .contenido-principal header h1 {
+    font-size: 22px;
+  }
+
+  .contenido-dashboard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tarjetas {
+    grid-template-columns: 1fr;
+  }
+
+  .tarjeta {
+    padding: 15px;
+  }
+
+  .contenedor-tabla {
+    overflow-x: auto;
+    padding: 10px;
+  }
+
+  .contenedor-tabla table {
+    font-size: 13px;
+  }
+
+  .panel-analitico {
+    padding: 15px;
+  }
+}
+
+/* Panel de filtros */
+.panel-filtros {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.panel-filtros label {
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.panel-filtros select,
+.panel-filtros input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background-color: white;
+  color: #1e293b;
+  font-size: 14px;
+}
+
+.panel-filtros button {
+  background-color: #2563eb;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.panel-filtros button:hover {
+  background-color: #1d4ed8;
+}
+
+/* Contenedor de la gráfica */
+.contenedor-grafica {
+  background-color: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.10);
+  min-width: 0;
+}
+
+.contenedor-grafica h2 {
+  text-align: center;
+  color: #1e3a8a;
+  font-size: 24px;
+  margin-bottom: 25px;
+}
+
+.contenedor-grafica p {
+  text-align: center;
+  color: #64748b;
+}
+
+/* Diseño responsivo */
+@media (max-width: 768px) {
+
+  .contenedor-grafica {
+    padding: 10px;
+  }
+
+  .contenedor-grafica h2 {
+    font-size: 20px;
+  }
+}
