@@ -2,9 +2,8 @@ import { useState } from 'react';
 import { obtenerSerieDeTiempo } from '../services/dataService';
 import TarjetaMetrica from './TarjetaMetrica';
 
-function PanelAnalitico() {
+function PanelAnalitico({ datos, setDatos }) {
 
-  const [datos, setDatos] = useState([]);
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState('');
 
@@ -70,7 +69,7 @@ function PanelAnalitico() {
           </div>
 
           <div className="contenedor-tabla">
-            <h2>Pronóstico de los próximos 7 días</h2>
+            <h2>Pronóstico de los próximos {datos.length} días</h2>
 
             <table>
               <thead>

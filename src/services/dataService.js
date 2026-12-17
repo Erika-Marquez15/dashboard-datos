@@ -36,3 +36,38 @@ export async function obtenerSerieDeTiempo() {
     precipitacion: diario.precipitation_sum[index]
   }));
 }
+
+export function formatearParaGrafico(datosCrudos) {
+
+  if (!Array.isArray(datosCrudos) || datosCrudos.length === 0) {
+    return {
+      labels: [],
+      values: [],
+      minimas: []
+    };
+  }
+
+  const registros = datosCrudos.filter((dato) =>
+    dato?.fecha &&
+    Number.isFinite(dato.temperaturaMaxima) &&
+    Number.isFinite(dato.temperaturaMinima)
+  );
+
+  const labels = registros.map(
+    (dato) => dato.fecha
+  );
+
+  const values = registros.map(
+    (dato) => dato.temperaturaMaxima
+  );
+
+  const minimas = registros.map(
+    (dato) => dato.temperaturaMinima
+  );
+
+  return {
+    labels,
+    values,
+    minimas
+  };
+} 

@@ -3,7 +3,8 @@ function PanelFiltros({ filtros, setFiltros }) {
   function limpiarFiltros() {
     setFiltros({
       categoria: 'Todas',
-      fecha: ''
+      fecha: '',
+      dias: 7
     });
   }
 
@@ -28,7 +29,7 @@ function PanelFiltros({ filtros, setFiltros }) {
         <option value="Pantallas">Pantallas</option>
       </select>
 
-      <label htmlFor="fecha">Fecha</label>
+      <label htmlFor="fecha">Fecha de venta</label>
 
       <input
         id="fecha"
@@ -41,6 +42,23 @@ function PanelFiltros({ filtros, setFiltros }) {
           })
         }
       />
+
+      <label htmlFor="dias">Periodo climático</label>
+
+      <select
+        id="dias"
+        value={filtros.dias}
+        onChange={(e) =>
+          setFiltros({
+            ...filtros,
+            dias: Number(e.target.value)
+          })
+        }
+      >
+        <option value={3}>Próximos 3 días</option>
+        <option value={5}>Próximos 5 días</option>
+        <option value={7}>Próximos 7 días</option>
+      </select>
 
       <button onClick={limpiarFiltros}>
         Limpiar filtros

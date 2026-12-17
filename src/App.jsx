@@ -3,7 +3,6 @@ import { useState, useEffect } from 'react';
 import DashboardLayout from './components/DashboardLayout';
 import TarjetaMetrica from './components/TarjetaMetrica';
 import TablaDatos from './components/TablaDatos';
-import PanelAnalitico from './components/PanelAnalitico';
 import PanelFiltros from './components/PanelFiltros';
 
 import GraficaVentas from './components/GraficaVentas';
@@ -23,7 +22,8 @@ function App() {
 
   const [filtros, setFiltros] = useState({
     categoria: 'Todas',
-    fecha: ''
+    fecha: '',
+    dias: 7
   });
 
   useEffect(() => {
@@ -70,6 +70,7 @@ function App() {
 
   return (
     <DashboardLayout
+      dias={filtros.dias}
       filtros={
         <PanelFiltros
           filtros={filtros}
@@ -123,9 +124,7 @@ function App() {
 
       </section>
 
-      <section id="clima">
-        <PanelAnalitico />
-      </section>
+      
 
     </DashboardLayout>
   );
